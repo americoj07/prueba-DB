@@ -1,0 +1,39 @@
+CREATE DATABASE automarket_pro;
+
+USE automarket_pro;
+
+CREATE TABLE persona (
+    id_persona INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    telefono VARCHAR(20)
+);
+
+CREATE TABLE vehiculo (
+    placa VARCHAR(10) PRIMARY KEY,
+    marca VARCHAR(50) NOT NULL,
+    color VARCHAR(30),
+    estado_vehiculo VARCHAR(30),
+    kilometraje INT
+);
+
+CREATE TABLE compra (
+    id_compra INT AUTO_INCREMENT PRIMARY KEY,
+    placa VARCHAR(10) NOT NULL,
+    id_vendedor INT NOT NULL,
+    fecha_ingreso DATE NOT NULL,
+    precio_compra DECIMAL(12,2) NOT NULL,
+
+    FOREIGN KEY (placa) REFERENCES vehiculo(placa),
+    FOREIGN KEY (id_vendedor) REFERENCES persona(id_persona)
+);
+
+CREATE TABLE venta (
+    id_venta INT AUTO_INCREMENT PRIMARY KEY,
+    placa VARCHAR(10) UNIQUE,
+    id_comprador INT,
+    fecha_venta DATE,
+    precio_venta DECIMAL(12,2),
+
+    FOREIGN KEY (placa) REFERENCES vehiculo(placa),
+    FOREIGN KEY (id_comprador) REFERENCES persona(id_persona)
+);

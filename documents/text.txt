@@ -1,0 +1,33 @@
+CREATE TABLE persona (
+id_persona INT AUTO_INCREMENT PRIMARY KEY,
+nombre VARCHAR(100),
+telefono VARCHAR(20)
+);
+
+CREATE TABLE vehiculo (
+placa VARCHAR(10) PRIMARY KEY,
+marca VARCHAR(50),
+color VARCHAR(30),
+estado_vehiculo VARCHAR(30),
+kilometraje INT
+);
+
+CREATE TABLE compra (
+id_compra INT AUTO_INCREMENT PRIMARY KEY,
+placa VARCHAR(10),
+id_vendedor INT,
+fecha_ingreso DATE,
+precio_compra DECIMAL(12,2),
+FOREIGN KEY (placa) REFERENCES vehiculo(placa),
+FOREIGN KEY (id_vendedor) REFERENCES persona(id_persona)
+);
+
+CREATE TABLE venta (
+id_venta INT AUTO_INCREMENT PRIMARY KEY,
+placa VARCHAR(10),
+id_comprador INT,
+fecha_venta DATE,
+precio_venta DECIMAL(12,2),
+FOREIGN KEY (placa) REFERENCES vehiculo(placa),
+FOREIGN KEY (id_comprador) REFERENCES persona(id_persona)
+);

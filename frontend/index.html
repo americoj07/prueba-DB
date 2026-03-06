@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Market Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h1>Sistema de Autos</h1>
+
+<h2>Registrar Vehículo</h2>
+
+<form id="formVehiculo">
+
+<input type="text" id="placa" placeholder="Placa" required>
+
+<input type="text" id="marca" placeholder="Marca" required>
+
+<input type="text" id="color" placeholder="Color">
+
+<input type="text" id="estado" placeholder="Estado vehículo">
+
+<input type="number" id="kilometraje" placeholder="Kilometraje">
+
+<button type="submit">Guardar</button>
+
+</form>
+
+
+<h2>Inventario</h2>
+
+<table border="1">
+
+<thead>
+<tr>
+<th>Placa</th>
+<th>Marca</th>
+<th>Color</th>
+<th>Estado</th>
+<th>Kilometraje</th>
+<th>Acciones</th>
+</tr>
+</thead>
+
+<tbody id="tablaVehiculos"></tbody>
+
+</table>
+
+
+<h2>Importar CSV</h2>
+
+<input type="file" id="archivoCSV">
+<button onclick="subirCSV()">Subir CSV</button>
+
+<script src="app.js"></script>
+
+</body>
+</html>
